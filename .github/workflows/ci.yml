@@ -1,11 +1,10 @@
-
 name: BDDPlaywright CI
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 jobs:
@@ -13,6 +12,9 @@ jobs:
     name: Run BDD Tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: BDDPlaywright
 
     steps:
       - name: Checkout source code
@@ -23,6 +25,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+          cache-dependency-path: BDDPlaywright/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -42,9 +45,9 @@ jobs:
         with:
           name: bdd-test-results
           path: |
-            allure-results/
-            allure-report/
-            test-results/
-            reports/
+            BDDPlaywright/allure-results/
+            BDDPlaywright/allure-report/
+            BDDPlaywright/test-results/
+            BDDPlaywright/reports/
           if-no-files-found: ignore
           retention-days: 14
