@@ -1,0 +1,6 @@
+allure-results
+env
+node_modules
+.env.*
+allure-report
+test-results
